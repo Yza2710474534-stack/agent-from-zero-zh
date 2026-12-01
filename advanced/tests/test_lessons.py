@@ -91,4 +91,4 @@ class AdvancedLessons(unittest.TestCase):
 
     def test_invalid_progress(self):
         with self.assertRaises(ValidationError):
-            Progress(completed_lesson=11, next_note="N02")
+            Progress(completed_lesson=99, next_note="N02")

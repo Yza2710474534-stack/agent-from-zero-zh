@@ -10,8 +10,11 @@ from pydantic import BaseModel, Field, ValidationError
 from study_tools import NOTES
 
 
+LAST_LESSON = 14
+
+
 class Progress(BaseModel):
-    completed_lesson: int = Field(ge=1, le=10)
+    completed_lesson: int = Field(ge=1, le=LAST_LESSON)
     next_note: Literal["N01", "N02", "N03"]
 
 
@@ -54,7 +57,7 @@ def main():
         record = Progress(completed_lesson=args.lesson, next_note=args.note)
         print("已保存。" if save_if_confirmed(args.db, record) else "已取消。")
     except ValidationError:
-        parser.exit(2, "课号须为 1 到 10，下一题须为 N01、N02 或 N03。\n")
+        parser.exit(2, f"课号须为 1 到 {LAST_LESSON}，下一题须为 N01、N02 或 N03。\n")
     except (EOFError, KeyboardInterrupt):
         parser.exit(1, "已取消。\n")
     except sqlite3.Error as error:
